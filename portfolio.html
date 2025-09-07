@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sivagurunathan Paranitharan — Backend Developer</title>
+  <meta name="description" content="Portfolio of Sivagurunathan Paranitharan (Parani) — Backend Developer specializing in Python (Flask), MongoDB, secure APIs, and AWS." />
+  <meta property="og:title" content="Sivagurunathan Paranitharan — Backend Developer" />
+  <meta property="og:description" content="Portfolio of a Python/Flask backend developer focused on secure, scalable APIs, MongoDB, AWS, and robotics integrations." />
+  <meta name="theme-color" content="#0ea5e9" />
+
+  <style>
+    :root {
+      --bg: #0b0c10;
+      --panel: #111318;
+      --text: #e6edf3;
+      --muted: #9aa4af;
+      --accent: #0ea5e9; /* sky-500 */
+      --chip: #1f2937;
+      --ring: rgba(14, 165, 233, 0.35);
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #ffffff;
+        --panel: #f7f7f9;
+        --text: #0b1220;
+        --muted: #4b5563;
+        --chip: #eef2f7;
+      }
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+      background: linear-gradient(180deg, var(--bg), #0e1116 30%, var(--bg));
+      color: var(--text);
+    }
+    .wrap { max-width: 1050px; margin: 0 auto; padding: 28px 20px 72px; }
+
+    /* Header */
+    header {
+      position: sticky; top: 0; backdrop-filter: blur(8px);
+      background: color-mix(in oklab, var(--bg) 70%, transparent);
+      border-bottom: 1px solid color-mix(in oklab, var(--text) 10%, transparent);
+      z-index: 50;
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: 14px; max-width: 1050px; margin: 0 auto; padding: 14px 20px; }
+    .brand { font-weight: 700; letter-spacing: .3px; }
+    .brand small { opacity: .6; font-weight: 500; margin-left: 6px; }
+    nav a { color: var(--muted); text-decoration: none; margin-left: 18px; }
+    nav a:hover { color: var(--text); }
+
+    /* Hero */
+    .hero { display: grid; grid-template-columns: 1.3fr 1fr; gap: 28px; align-items: center; padding-top: 28px; }
+    .hero h1 { font-size: clamp(28px, 3.6vw, 44px); margin: 0 0 10px; }
+    .hero p.lead { color: var(--muted); font-size: clamp(14px, 1.4vw, 18px); line-height: 1.6; }
+    .hero .panel { background: var(--panel); border: 1px solid color-mix(in oklab, var(--text) 10%, transparent); border-radius: 16px; padding: 18px; }
+    .badges { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+    .badge { background: var(--chip); color: var(--text); border: 1px solid color-mix(in oklab, var(--text) 12%, transparent); padding: 8px 12px; border-radius: 999px; font-size: 13px; }
+
+    /* Sections */
+    section { margin-top: 48px; }
+    h2 { font-size: 20px; letter-spacing: .2px; margin: 0 0 16px; }
+
+    /* Cards */
+    .cards { display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px; }
+    .card { grid-column: span 12; background: var(--panel); border: 1px solid color-mix(in oklab, var(--text) 10%, transparent); border-radius: 16px; padding: 16px; }
+    .card h3 { margin: 0 0 6px; font-size: 17px; }
+    .card .meta { color: var(--muted); font-size: 13px; margin-bottom: 10px; }
+    .card ul { margin: 10px 0 0 18px; line-height: 1.6; }
+
+    /* Two-column grid for Experience */
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .grid-2 .card { height: 100%; }
+
+    /* List chips */
+    .chips { display: flex; flex-wrap: wrap; gap: 10px; }
+    .chip { background: var(--chip); border: 1px solid color-mix(in oklab, var(--text) 12%, transparent); border-radius: 10px; padding: 8px 12px; font-size: 13px; }
+
+    /* Footer */
+    footer { margin-top: 56px; padding-top: 18px; border-top: 1px dashed color-mix(in oklab, var(--text) 15%, transparent); color: var(--muted); font-size: 14px; }
+
+    /* Buttons & links */
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: white;
+      background: linear-gradient(180deg, var(--accent), color-mix(in oklab, var(--accent) 60%, black));
+      padding: 10px 14px; border-radius: 12px; box-shadow: 0 0 0 0 var(--ring);
+      border: 1px solid color-mix(in oklab, var(--accent) 50%, black);
+    }
+    .btn:hover { box-shadow: 0 0 0 6px var(--ring); }
+    .link { color: var(--accent); text-decoration: none; }
+    .link:hover { text-decoration: underline; }
+
+    /* Responsive */
+    @media (max-width: 920px) { .hero { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <div class="brand">Sivagurunathan Paranitharan <small>(Parani)</small></div>
+      <nav>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- Hero / Intro -->
+    <section id="about" class="hero">
+      <div>
+        <h1>Backend Developer & API Engineer</h1>
+        <p class="lead">
+          I build secure, reliable backends with <b>Python (Flask)</b>, design
+          clean REST APIs, and ship production systems on <b>AWS</b> with
+          <b>MongoDB</b> at the core. I enjoy taking complex robotics/IoT ideas and
+          turning them into straightforward services that are easy to operate and scale.
+        </p>
+        <div class="badges">
+          <span class="badge">Python · Flask</span>
+          <span class="badge">MongoDB</span>
+          <span class="badge">REST · JWT · OAuth2</span>
+          <span class="badge">AWS EC2 · S3</span>
+          <span class="badge">Docker</span>
+        </div>
+        <p style="margin-top: 18px;">
+          <a class="btn" href="#contact">Get in touch</a>
+          <a class="link" style="margin-left: 14px;" href="#projects">See my work →</a>
+        </p>
+      </div>
+      <div class="panel">
+        <h2 style="margin:0 0 8px;">Quick profile</h2>
+        <ul style="margin:0 0 0 18px; line-height:1.8;">
+          <li><b>Experience:</b> 4.5+ years — Backend (APIs, auth, DBs, cloud)</li>
+          <li><b>Strengths:</b> secure API design, performance-minded MongoDB, AWS infra basics</li>
+          <li><b>Interests:</b> Robotics integrations, IoT interfaces, practical automation</li>
+          <li><b>Based in:</b> Sri Lanka</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills">
+      <h2>Technical skills</h2>
+      <div class="chips">
+        <span class="chip">Python (Flask)</span>
+        <span class="chip">Java (Spring Boot)</span>
+        <span class="chip">JavaScript (React)</span>
+        <span class="chip">MongoDB</span>
+        <span class="chip">MySQL</span>
+        <span class="chip">RESTful APIs</span>
+        <span class="chip">JWT · OAuth 2.0 · TLS/SSL</span>
+        <span class="chip">AWS (EC2, S3)</span>
+        <span class="chip">Docker</span>
+        <span class="chip">Git · Bitbucket</span>
+        <span class="chip">Postman</span>
+        <span class="chip">Agile · Jira</span>
+      </div>
+    </section>
+
+    <!-- Experience -->
+    <section id="experience">
+      <h2>Experience</h2>
+      <div class="grid-2">
+        <article class="card">
+          <h3>Backend Developer — AMR Robot Application</h3>
+          <div class="meta">Remote · May 2021 — Present</div>
+          <ul>
+            <li>Built and maintained Flask backends for Autonomous Mobile Robots (AMRs).</li>
+            <li>Implemented JWT-authenticated REST APIs; refined MongoDB queries for performance.</li>
+            <li>Integrated TTS features and lift/IoT control through backend services.</li>
+            <li>Deployed on AWS EC2 and used S3 for storage; led targeted refactors to improve reliability.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Full‑Stack Developer — POS System</h3>
+          <div class="meta">Remote · Nov 2020 — May 2021</div>
+          <ul>
+            <li>Developed a POS with React (frontend) and Spring Boot (backend).</li>
+            <li>Designed and consumed REST APIs for orders and inventory.</li>
+            <li>Collaborated with design to deliver responsive, practical UI.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects">
+      <h2>Selected project</h2>
+      <div class="cards">
+        <article class="card">
+          <h3>AMR Backend System</h3>
+          <div class="meta">Flask · MongoDB · JWT · IoT/Lift Control · AWS</div>
+          <p>
+            Backend services that power AMR workflows: secure APIs with JWT, efficient data access on
+            MongoDB, integrated text‑to‑speech, and control endpoints for lift/IoT devices. Focused on
+            predictable behavior, observability, and incremental performance wins.
+          </p>
+          <!-- Optional: link placeholders
+          <p>
+            <a class="link" href="#">Case study</a>
+          </p> -->
+        </article>
+      </div>
+    </section>
+
+    <!-- Education -->
+    <section id="education">
+      <h2>Education</h2>
+      <div class="cards">
+        <article class="card">
+          <h3>B.Sc. in Computer Science</h3>
+          <div class="meta">International College of Business & Technology · 2024 — Present</div>
+        </article>
+        <article class="card">
+          <h3>Full‑Stack Coding Bootcamp</h3>
+          <div class="meta">UKI Coding School (Yarl IT Hub) · May 2020 — Nov 2020</div>
+        </article>
+        <article class="card">
+          <h3>Foundation + Year 1 (Computing)</h3>
+          <div class="meta">Informatics Institute of Technology · Jan 2018 — Apr 2019</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <h2>Contact</h2>
+      <div class="cards">
+        <article class="card">
+          <p style="margin: 0 0 10px;">I’m open to backend roles, API work, and practical integrations. If you’ve got a problem worth solving, let’s talk.</p>
+          <p style="margin: 0 0 8px;"><b>Email:</b> <a class="link" href="mailto:paranitharan1998@gmail.com">paranitharan1998@gmail.com</a></p>
+          <!-- Consider whether you want your phone number on a public site. If yes, add it below:
+          <p style="margin: 0 0 8px;"><b>Phone:</b> +94 772 303 150</p> -->
+          <p style="margin: 0; display:flex; gap:14px; flex-wrap: wrap;">
+            <!-- Replace # with your actual links -->
+            <a class="btn" href="#" aria-label="GitHub profile">GitHub</a>
+            <a class="btn" href="#" aria-label="LinkedIn profile">LinkedIn</a>
+            <!-- <a class="btn" href="/Sivagurunathan_Paranitharan_CV.pdf" aria-label="Download CV">Download CV</a> -->
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <footer>
+      <div>© <span id="y"></span> Sivagurunathan Paranitharan — Built with HTML & CSS. No frameworks. Minimal JS.</div>
+    </footer>
+  </main>
+
+  <script>
+    // tiny JS just to keep the year current
+    document.getElementById('y').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
